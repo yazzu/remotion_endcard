@@ -32,7 +32,7 @@ export const EndScene: React.FC<EndSceneProps> = ({ lang }) => {
 
             {/* Layer 2: Halftone Background (25-150f) */}
             <Sequence from={25} durationInFrames={125} premountFor={10}>
-                <AbsoluteFill style={{ backgroundColor: "#0A192F", opacity: holdDim > 0.99 ? 1 : holdDim }}>
+                <AbsoluteFill style={{ backgroundColor: "#FAFDFF", opacity: holdDim > 0.99 ? 1 : holdDim }}>
                     <HalftoneBackground />
                 </AbsoluteFill>
             </Sequence>

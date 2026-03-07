@@ -111,7 +111,7 @@ export const SearchAnimation: React.FC<SearchAnimationProps> = ({ lang }) => {
                         backgroundColor: "rgba(255, 255, 255, 0.95)",
                         fontFamily:
                             lang === "ja"
-                                ? '"Noto Sans JP", "Hiragino Sans", sans-serif'
+                                ? '"Zen Kaku Gothic New", "Noto Sans JP", "Hiragino Sans", sans-serif'
                                 : '"Inter", "Helvetica Neue", sans-serif',
                         fontSize: 56,
                         color: "#0A192F",
@@ -145,7 +145,7 @@ export const SearchAnimation: React.FC<SearchAnimationProps> = ({ lang }) => {
                         transform: `scale(${buttonRecoilScale})`,
                         fontFamily:
                             lang === "ja"
-                                ? '"Noto Sans JP", "Hiragino Sans", sans-serif'
+                                ? '"Zen Kaku Gothic New", "Noto Sans JP", "Hiragino Sans", sans-serif'
                                 : '"Inter", "Helvetica Neue", sans-serif',
                         fontSize: 44,
                         fontWeight: 700,
@@ -166,12 +166,21 @@ export const SearchAnimation: React.FC<SearchAnimationProps> = ({ lang }) => {
                         position: "absolute",
                         left: `${interpolate(cursorMoveProgress, [0, 1], [50, 78])}%`,
                         top: `${interpolate(cursorMoveProgress, [0, 1], [58, 51])}%`,
-                        transform: "translate(-50%, -50%)",
-                        fontSize: 28,
-                        filter: "drop-shadow(0 2px 4px rgba(0,0,0,0.3))",
+                        transform: "translate(-10%, -10%)", /* Adjust transform slightly for arrow pointing */
+                        filter: "drop-shadow(0 2px 4px rgba(0,0,0,0.4))",
                     }}
                 >
-                    👆
+                    <svg
+                        width="48"
+                        height="48"
+                        viewBox="0 0 24 24"
+                        fill="white"
+                        stroke="#0A192F"
+                        strokeWidth="1.5"
+                        strokeLinejoin="round"
+                    >
+                        <path d="M6 3 L6 20 L10 16 L14 23 L17 22 L13 15 L19 15 Z" />
+                    </svg>
                 </div>
             )}
         </AbsoluteFill>

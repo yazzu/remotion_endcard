@@ -1,5 +1,11 @@
 import { Composition } from "remotion";
 import { EndScene, EndSceneProps } from "./EndScene";
+import { loadFont } from "@remotion/google-fonts/ZenKakuGothicNew";
+
+loadFont("normal", {
+    weights: ["400", "700"],
+    ignoreTooManyRequestsWarning: true,
+});
 
 export const RemotionRoot: React.FC = () => {
     return (

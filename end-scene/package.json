@@ -7,6 +7,7 @@
   "private": true,
   "dependencies": {
     "@remotion/cli": "4.0.431",
+    "@remotion/google-fonts": "^4.0.434",
     "react": "19.2.3",
     "react-dom": "19.2.3",
     "remotion": "4.0.431"
@@ -16,14 +17,14 @@
     "@types/react": "19.2.7",
     "@types/web": "0.0.166",
     "eslint": "9.19.0",
-    "prettier": "3.8.1",
     "patch-package": "^8.0.1",
+    "prettier": "3.8.1",
     "typescript": "5.9.3"
   },
   "scripts": {
     "dev": "remotion studio",
     "build": "remotion bundle",
-    "build:video": "remotion render EndScene out/video.mov --codec=prores --prores-profile=4444 --pixel-format=yuva444p10le",
+    "build:video": "remotion render EndScene out/EndScene.mov --codec=prores --prores-profile=4444 --pixel-format=yuva444p10le && remotion render EndSceneEN out/EndSceneEN.mov --codec=prores --prores-profile=4444 --pixel-format=yuva444p10le",
     "upgrade": "remotion upgrade",
     "lint": "eslint src && tsc",
     "postinstall": "patch-package"

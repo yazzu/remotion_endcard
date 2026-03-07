@@ -32,7 +32,7 @@ export const HalftoneBackground: React.FC = () => {
     return (
         <AbsoluteFill
             style={{
-                backgroundColor: "#0A192F",
+                backgroundColor: "#474747ff",
                 opacity,
             }}
         >
