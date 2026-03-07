@@ -93,7 +93,7 @@ export const SearchAnimation: React.FC<SearchAnimationProps> = ({ lang }) => {
                     alignItems: "stretch",
                     width: "85%",
                     maxWidth: 900,
-                    height: 80,
+                    height: 160,
                     borderRadius: 16,
                     overflow: "hidden",
                     boxShadow: "0 4px 32px rgba(178, 235, 242, 0.3)",
@@ -106,14 +106,14 @@ export const SearchAnimation: React.FC<SearchAnimationProps> = ({ lang }) => {
                         flex: 1,
                         display: "flex",
                         alignItems: "center",
-                        paddingLeft: 24,
-                        paddingRight: 16,
+                        paddingLeft: 48,
+                        paddingRight: 32,
                         backgroundColor: "rgba(255, 255, 255, 0.95)",
                         fontFamily:
                             lang === "ja"
                                 ? '"Noto Sans JP", "Hiragino Sans", sans-serif'
                                 : '"Inter", "Helvetica Neue", sans-serif',
-                        fontSize: 28,
+                        fontSize: 56,
                         color: "#0A192F",
                         letterSpacing: lang === "ja" ? 2 : 1,
                         position: "relative",
@@ -124,8 +124,8 @@ export const SearchAnimation: React.FC<SearchAnimationProps> = ({ lang }) => {
                         <span
                             style={{
                                 display: "inline-block",
-                                width: 2,
-                                height: 32,
+                                width: 4,
+                                height: 64,
                                 backgroundColor: cursorBlink ? "#0A192F" : "transparent",
                                 marginLeft: 2,
                                 verticalAlign: "middle",
@@ -140,14 +140,14 @@ export const SearchAnimation: React.FC<SearchAnimationProps> = ({ lang }) => {
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "center",
-                        width: lang === "ja" ? 120 : 160,
+                        width: lang === "ja" ? 240 : 320,
                         backgroundColor: interpolateColor(buttonHighlight),
                         transform: `scale(${buttonRecoilScale})`,
                         fontFamily:
                             lang === "ja"
                                 ? '"Noto Sans JP", "Hiragino Sans", sans-serif'
                                 : '"Inter", "Helvetica Neue", sans-serif',
-                        fontSize: 22,
+                        fontSize: 44,
                         fontWeight: 700,
                         color: "white",
                         letterSpacing: lang === "en" ? 3 : 1,

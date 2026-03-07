@@ -23,7 +23,7 @@
   "scripts": {
     "dev": "remotion studio",
     "build": "remotion bundle",
-    "build:video": "remotion render EndScene out/video.mp4",
+    "build:video": "remotion render EndScene out/video.mov --codec=prores --prores-profile=4444 --pixel-format=yuva444p10le",
     "upgrade": "remotion upgrade",
     "lint": "eslint src && tsc",
     "postinstall": "patch-package"

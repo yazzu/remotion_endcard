@@ -5,7 +5,7 @@ import {
     useCurrentFrame,
     interpolate,
 } from "remotion";
-import { SnowCrystalTransition } from "./SnowCrystalTransition";
+import { ParticleLayer } from "./ParticleLayer";
 import { HalftoneBackground } from "./HalftoneBackground";
 import { LogoBounce } from "./LogoBounce";
 import { SearchAnimation } from "./SearchAnimation";
@@ -24,15 +24,15 @@ export const EndScene: React.FC<EndSceneProps> = ({ lang }) => {
     });
 
     return (
-        <AbsoluteFill style={{ backgroundColor: "#0A192F" }}>
-            {/* Layer 1: Snow Crystal Transition (0-25f) */}
+        <AbsoluteFill>
+            {/* Layer 1: Snow Crystal Transition (0-25f) — transparent background */}
             <Sequence from={0} durationInFrames={30} premountFor={0}>
-                <SnowCrystalTransition />
+                <ParticleLayer />
             </Sequence>
 
             {/* Layer 2: Halftone Background (25-150f) */}
             <Sequence from={25} durationInFrames={125} premountFor={10}>
-                <AbsoluteFill style={{ opacity: holdDim > 0.99 ? 1 : holdDim }}>
+                <AbsoluteFill style={{ backgroundColor: "#0A192F", opacity: holdDim > 0.99 ? 1 : holdDim }}>
                     <HalftoneBackground />
                 </AbsoluteFill>
             </Sequence>

@@ -27,7 +27,7 @@ export const LogoBounce: React.FC<LogoBounceProps> = ({ lang }) => {
     });
 
     // Y position: starts from below screen, lands at target
-    const targetY = height * 0.12; // 12% from top
+    const targetY = height * 0.20; // 12% from top
     const startY = height * 0.6; // starts from below
     const y = interpolate(springVal, [0, 1], [startY, targetY]);
 
@@ -46,7 +46,7 @@ export const LogoBounce: React.FC<LogoBounceProps> = ({ lang }) => {
         <AbsoluteFill
             style={{
                 display: "flex",
-                alignItems: "flex-start",
+                alignItems: "center",
                 justifyContent: "center",
             }}
         >

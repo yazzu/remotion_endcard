@@ -18,17 +18,16 @@ export const HalftoneBackground: React.FC = () => {
         extrapolateRight: "clamp",
     });
 
-    // Fade in from white
+    // Fade in
     const opacity = interpolate(frame, [0, 10], [0, 1], {
         extrapolateLeft: "clamp",
         extrapolateRight: "clamp",
     });
 
-    // SVG halftone dot pattern
-    const dotRadius = 4;
-    const dotSpacing = 10;
-    const patternId = "halftone-dots";
-    const maskId = "halftone-mask";
+    // CSS-based halftone dot mask using radial-gradient
+    const dotSize = 10; // spacing between dots
+    const dotRadius = 4; // visible dot radius
+    const halftoneBackground = `radial-gradient(circle ${dotRadius}px at ${dotSize / 2}px ${dotSize / 2}px, black ${dotRadius}px, transparent ${dotRadius}px)`;
 
     return (
         <AbsoluteFill
@@ -37,33 +36,6 @@ export const HalftoneBackground: React.FC = () => {
                 opacity,
             }}
         >
-            {/* SVG definitions for halftone mask */}
-            <svg
-                style={{ position: "absolute", width: 0, height: 0 }}
-                aria-hidden="true"
-            >
-                <defs>
-                    <pattern
-                        id={patternId}
-                        x="0"
-                        y="0"
-                        width={dotSpacing}
-                        height={dotSpacing}
-                        patternUnits="userSpaceOnUse"
-                    >
-                        <circle
-                            cx={dotSpacing / 2}
-                            cy={dotSpacing / 2}
-                            r={dotRadius}
-                            fill="white"
-                        />
-                    </pattern>
-                    <mask id={maskId}>
-                        <rect width="100%" height="100%" fill={`url(#${patternId})`} />
-                    </mask>
-                </defs>
-            </svg>
-
             {/* Background image with halftone effect */}
             <div
                 style={{
@@ -83,13 +55,21 @@ export const HalftoneBackground: React.FC = () => {
                         height: height * 1.2,
                         objectFit: "cover",
                         transform: `scale(${scale})`,
-                        filter: "contrast(200%) brightness(150%) grayscale(100%)",
-                        mask: `url(#${maskId})`,
-                        WebkitMask: `url(#${maskId})`,
-                        opacity: 0.3,
+                        filter: "contrast(100%) brightness(100%)",
+                        opacity: 0.6,
                     }}
                 />
             </div>
+
+            {/* Halftone dot overlay — masks the image through a dot pattern */}
+            <AbsoluteFill
+                style={{
+                    backgroundImage: halftoneBackground,
+                    backgroundSize: `${dotSize}px ${dotSize}px`,
+                    mixBlendMode: "multiply",
+                    opacity: 0.5,
+                }}
+            />
 
             {/* Gradient overlay for depth */}
             <AbsoluteFill
