@@ -32,7 +32,7 @@ export const ParticleLayer: React.FC = () => {
                 endX: startX + dx,
                 endY: startY + dy,
                 size: finalSize,
-                trailWidth: finalSize * 0.95,
+                trailWidth: finalSize * 0.8,
             };
         };
 
@@ -44,16 +44,12 @@ export const ParticleLayer: React.FC = () => {
         generated.push(createFlake('w2-1', 5, 0.4, -0.1, 400));
 
         // --- Density Spike: screen fully covered by ~30f ---
-        generated.push(createFlake('w3-0', 12, -1.0, -0.6, 700, 8, 2.5));
-        generated.push(createFlake('w3-1', 13, -0.4, -0.8, 750, 8, 2.5));
-        generated.push(createFlake('w3-2', 14, -1.2, -0.5, 850, 8, 3.0));
-        generated.push(createFlake('w3-3', 15, -0.2, -0.9, 800, 8, 2.5));
-        generated.push(createFlake('w3-4', 16, -1.6, -0.4, 850, 8, 3.5));
-        generated.push(createFlake('w3-5', 17, -0.8, -0.7, 900, 8, 3.0));
-        generated.push(createFlake('w3-6', 17, -1.4, -0.5, 850, 8, 3.0));
-        generated.push(createFlake('w3-7', 18, -0.3, -1.0, 900, 8, 2.5));
-        generated.push(createFlake('w3-8', 19, -1.2, -0.6, 1000, 8, 3.0));
-        generated.push(createFlake('w3-9', 20, -0.5, -0.5, 1200, 8, 2.5));
+        generated.push(createFlake('w3-0', 8, -1.0, -0.6, 700, 14, 2.5));
+        generated.push(createFlake('w3-1', 9, -0.4, -0.8, 750, 14, 2.5));
+        generated.push(createFlake('w3-2', 10, -1.2, -0.5, 850, 14, 3.0));
+        generated.push(createFlake('w3-3', 11, -0.2, -0.9, 800, 14, 2.5));
+        generated.push(createFlake('w3-4', 12, -1.6, -0.4, 850, 14, 3.5));
+        generated.push(createFlake('w3-5', 13, -0.8, -0.7, 900, 14, 3.0));
 
         return generated;
     }, [width, height]);
