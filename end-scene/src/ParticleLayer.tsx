@@ -39,17 +39,15 @@ export const ParticleLayer: React.FC = () => {
         // --- Wave 1 (1 snowflake) ---
         generated.push(createFlake('w1-0', 0, 0, 0, 350));
 
-        // --- Wave 2 (2 snowflakes) ---
+        // --- Wave 2 (Density Spike: early start and longer duration) ---
         generated.push(createFlake('w2-0', 3, -0.6, 0.0, 450));
         generated.push(createFlake('w2-1', 5, 0.4, -0.1, 400));
 
-        // --- Density Spike: screen fully covered by ~30f ---
-        generated.push(createFlake('w3-0', 8, -1.0, -0.6, 700, 14, 2.5));
-        generated.push(createFlake('w3-1', 9, -0.4, -0.8, 750, 14, 2.5));
-        generated.push(createFlake('w3-2', 10, -1.2, -0.5, 850, 14, 3.0));
-        generated.push(createFlake('w3-3', 11, -0.2, -0.9, 800, 14, 2.5));
-        generated.push(createFlake('w3-4', 12, -1.6, -0.4, 850, 14, 3.5));
-        generated.push(createFlake('w3-5', 13, -0.8, -0.7, 900, 14, 3.0));
+        // --- Wave 3 (Density Spike: early start and longer duration) ---
+        generated.push(createFlake('w3-0', 3, -1.2, -0.5, 850, 30, 3.0));
+        generated.push(createFlake('w3-1', 4, -0.2, -0.9, 800, 30, 2.5));
+        generated.push(createFlake('w3-2', 5, -1.6, -0.4, 850, 30, 3.5));
+        generated.push(createFlake('w3-3', 6, -0.8, -0.7, 900, 30, 3.0));
 
         return generated;
     }, [width, height]);

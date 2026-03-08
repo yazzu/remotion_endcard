@@ -75,7 +75,7 @@ export const HalftoneBackground: React.FC = () => {
             <AbsoluteFill
                 style={{
                     background:
-                        "radial-gradient(ellipse at center, transparent 30%, rgba(10, 25, 47, 0.6) 100%)",
+                        "radial-gradient(ellipse at center, transparent 30%, rgba(113, 113, 113, 0.6) 100%)",
                 }}
             />
         </AbsoluteFill>

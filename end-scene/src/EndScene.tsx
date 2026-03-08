@@ -31,19 +31,19 @@ export const EndScene: React.FC<EndSceneProps> = ({ lang }) => {
             </Sequence>
 
             {/* Layer 2: Halftone Background (25-150f) */}
-            <Sequence from={25} durationInFrames={125} premountFor={10}>
+            <Sequence from={28} durationInFrames={125} premountFor={10}>
                 <AbsoluteFill style={{ backgroundColor: "#FAFDFF", opacity: holdDim > 0.99 ? 1 : holdDim }}>
                     <HalftoneBackground />
                 </AbsoluteFill>
             </Sequence>
 
             {/* Layer 3: Logo Bounce (25-150f, animates 25-50f, stays visible) */}
-            <Sequence from={25} durationInFrames={125} premountFor={10}>
+            <Sequence from={28} durationInFrames={125} premountFor={10}>
                 <LogoBounce lang={lang} />
             </Sequence>
 
             {/* Layer 4: Search Animation (35-130f) */}
-            <Sequence from={35} durationInFrames={95} premountFor={10}>
+            <Sequence from={35} durationInFrames={125} premountFor={10}>
                 <SearchAnimation lang={lang} />
             </Sequence>
         </AbsoluteFill>
